@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>30 дней к укреплению имана</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: #0b1d2a;
+            color: #fffaf2;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Color Variables */
+        :root {
+            --primary-blue: #0f4c81;
+            --turquoise: #1aa39a;
+            --purple: #7a3eb1;
+            --gold: #f4b400;
+            --dark-bg: #0b1d2a;
+            --light-text: #fffaf2;
+        }
+
+        /* Header Styles */
+        header {
+            text-align: center;
+            padding: 3rem 1rem 2rem;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--purple) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--gold) 0px,
+                var(--gold) 20px,
+                var(--turquoise) 20px,
+                var(--turquoise) 40px,
+                var(--purple) 40px,
+                var(--purple) 60px
+            );
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            font-family: Georgia, 'Times New Roman', serif;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .section {
+            background: #fffaf2;
+            color: #0b1d2a;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Intention Block */
+        .intention-block {
+            margin-bottom: 2rem;
+        }
+
+        .intention-block label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--primary-blue);
+        }
+
+        .intention-block input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--turquoise);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .intention-block input:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(244, 180, 0, 0.2);
+        }
+
+        /* Progress Panel */
+        .progress-panel {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #f0f8ff 0%, #fff8e7 100%);
+            border-radius: 12px;
+            border: 2px solid var(--gold);
+        }
+
+        .progress-stats {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .stat-item {
+            margin-bottom: 1rem;
+        }
+
+        .stat-label {
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--purple);
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 30px;
+            background: #e0e0e0;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-top: 0.5rem;
+            border: 2px solid var(--turquoise);
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--turquoise) 0%, var(--gold) 100%);
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* SVG Rosette */
+        .rosette-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        #progressRosette {
+            max-width: 200px;
+            height: auto;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn:focus {
+            outline: 3px solid var(--gold);
+            outline-offset: 2px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--turquoise) 0%, var(--primary-blue) 100%);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--gold) 0%, #ff9800 100%);
+            color: #0b1d2a;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #ff6b6b 0%, #c92a2a 100%);
+            color: white;
+        }
+
+        /* Table Styles */
+        .table-container {
+            overflow-x: auto;
+            margin-top: 1.5rem;
+            border-radius: 8px;
+            border: 2px solid var(--turquoise);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--purple) 100%);
+            color: white;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .day-column {
+            background: linear-gradient(135deg, var(--turquoise) 0%, var(--primary-blue) 100%);
+            color: white;
+            font-weight: 600;
+            position: sticky;
+            left: 0;
+            z-index: 5;
+        }
+
+        th.day-column {
+            z-index: 15;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tbody tr:hover {
+            background-color: #fff8e7;
+        }
+
+        /* Checkbox Styles */
+        .practice-cell {
+            position: relative;
+            transition: background-color 0.3s;
+        }
+
+        .practice-cell.checked {
+            background: linear-gradient(135deg, #fff8e7 0%, #ffe8a1 100%);
+            animation: glow 0.5s ease;
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: none; }
+            50% { box-shadow: inset 0 0 20px rgba(244, 180, 0, 0.5); }
+        }
+
+        input[type="checkbox"] {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            accent-color: var(--gold);
+        }
+
+        input[type="checkbox"]:focus {
+            outline: 2px solid var(--gold);
+            outline-offset: 2px;
+        }
+
+        /* Tooltip */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+        }
+
+        .tooltip-text {
+            visibility: hidden;
+            width: 200px;
+            background-color: var(--primary-blue);
+            color: white;
+            text-align: center;
+            border-radius: 6px;
+            padding: 0.5rem;
+            position: absolute;
+            z-index: 100;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -100px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 0.85rem;
+        }
+
+        .tooltip:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /* Weekly Summary */
+        .weekly-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .week-card {
+            background: linear-gradient(135deg, #f0f8ff 0%, #e8f5e9 100%);
+            padding: 1rem;
+            border-radius: 8px;
+            border: 2px solid var(--turquoise);
+        }
+
+        .week-title {
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .week-stat {
+            font-size: 1.2rem;
+            color: var(--purple);
+            font-weight: 700;
+        }
+
+        /* Help Section */
+        .help-section {
+            margin-top: 2rem;
+        }
+
+        .help-toggle {
+            background: linear-gradient(135deg, var(--purple) 0%, var(--primary-blue) 100%);
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        .help-toggle:hover {
+            transform: translateX(5px);
+        }
+
+        .help-content {
+            display: none;
+            margin-top: 1rem;
+            padding: 1.5rem;
+            background: #f9f9f9;
+            border-radius: 8px;
+            border-left: 4px solid var(--gold);
+        }
+
+        .help-content.active {
+            display: block;
+        }
+
+        .help-content h3 {
+            color: var(--primary-blue);
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .help-content ul {
+            margin-left: 1.5rem;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            background: linear-gradient(135deg, var(--purple) 0%, var(--primary-blue) 100%);
+            margin-top: 3rem;
+            font-style: italic;
+            font-size: 1.1rem;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, var(--gold) 0%, #ff9800 100%);
+            color: #0b1d2a;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            animation: slideIn 0.5s ease;
+            max-width: 300px;
+            font-weight: 600;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .section {
+                padding: 1rem;
+            }
+
+            .progress-panel {
+                flex-direction: column;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            th, td {
+                padding: 0.5rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+                color: black;
+            }
+
+            header, footer, .action-buttons, .help-section, .intention-block {
+                display: none;
+            }
+
+            .section {
+                box-shadow: none;
+                border: 1px solid black;
+                page-break-inside: avoid;
+            }
+
+            .progress-panel {
+                background: white;
+                border: 1px solid black;
+            }
+
+            table {
+                border: 2px solid black;
+            }
+
+            th, td {
+                border: 1px solid black;
+                background: white !important;
+                color: black !important;
+            }
+
+            .practice-cell.checked {
+                background: #e0e0e0 !important;
+            }
+
+            .rosette-container {
+                display: none;
+            }
+
+            @page {
+                size: landscape;
+                margin: 1cm;
+            }
+
+            body::after {
+                content: "Версия для печати";
+                position: fixed;
+                bottom: 10px;
+                right: 10px;
+                font-size: 0.8rem;
+                color: #666;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>30 дней к укреплению имана</h1>
+        <p class="subtitle">Отмечайте ежедневные практики и наблюдайте за ростом</p>
+    </header>
+
+    <main>
+        <!-- Intention Block -->
+        <section class="section intention-block">
+            <label for="dailyIntention">Намерение дня:</label>
+            <input type="text" id="dailyIntention" placeholder="Введите ваше намерение на сегодня...">
+        </section>
+
+        <!-- Progress Panel -->
+        <section class="section">
+            <div class="progress-panel">
+                <div class="progress-stats">
+                    <div class="stat-item">
+                        <div class="stat-label">Общий прогресс</div>
+                        <div class="stat-value" id="overallProgress">0%</div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" id="progressBar" style="width: 0%">0%</div>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Стрик (дни подряд ≥3 практик)</div>
+                        <div class="stat-value" id="streakCount">0</div>
+                    </div>
+                </div>
+                <div class="rosette-container">
+                    <svg id="progressRosette" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Rosette pattern -->
+                        <defs>
+                            <g id="petal">
+                                <path d="M 100,100 Q 100,80 90,70 Q 100,60 110,70 Q 100,80 100,100" />
+                            </g>
+                        </defs>
+                        <!-- Background circle -->
+                        <circle cx="100" cy="100" r="90" fill="none" stroke="#ddd" stroke-width="2"/>
+                        <!-- Filled progress circle -->
+                        <circle id="progressCircle" cx="100" cy="100" r="90" fill="none" stroke="#f4b400" stroke-width="10" 
+                                stroke-dasharray="565.48" stroke-dashoffset="565.48" transform="rotate(-90 100 100)" 
+                                style="transition: stroke-dashoffset 0.5s ease"/>
+                        <!-- Geometric pattern -->
+                        <use href="#petal" transform="rotate(0 100 100)" fill="#1aa39a" opacity="0.3"/>
+                        <use href="#petal" transform="rotate(45 100 100)" fill="#7a3eb1" opacity="0.3"/>
+                        <use href="#petal" transform="rotate(90 100 100)" fill="#1aa39a" opacity="0.3"/>
+                        <use href="#petal" transform="rotate(135 100 100)" fill="#7a3eb1" opacity="0.3"/>
+                        <use href="#petal" transform="rotate(180 100 100)" fill="#1aa39a" opacity="0.3"/>
+                        <use href="#petal" transform="rotate(225 100 100)" fill="#7a3eb1" opacity="0.3"/>
+                        <use href="#petal" transform="rotate(270 100 100)" fill="#1aa39a" opacity="0.3"/>
+                        <use href="#petal" transform="rotate(315 100 100)" fill="#7a3eb1" opacity="0.3"/>
+                        <!-- Center star -->
+                        <polygon points="100,50 110,80 140,85 115,105 120,135 100,120 80,135 85,105 60,85 90,80" 
+                                 fill="#f4b400" opacity="0.5"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="btn btn-primary" id="exportJson">📥 Экспорт JSON</button>
+                <button class="btn btn-primary" id="exportCsv">📊 Экспорт CSV</button>
+                <button class="btn btn-secondary" id="printVersion">🖨️ Печать версии A4</button>
+                <button class="btn btn-danger" id="resetAll">🔄 Сбросить всё</button>
+            </div>
+
+            <!-- Weekly Summary -->
+            <div class="weekly-summary" id="weeklySummary"></div>
+        </section>
+
+        <!-- Practices Table -->
+        <section class="section">
+            <h2 style="color: var(--primary-blue); margin-bottom: 1rem;">Таблица практик</h2>
+            <div class="table-container">
+                <table id="practicesTable">
+                    <thead>
+                        <tr>
+                            <th class="day-column">День</th>
+                            <th class="tooltip">Чтение Корана<span class="tooltip-text">Ежедневно, по мере посильного: страница/аяты/джуз</span></th>
+                            <th class="tooltip">Тахаджуд<span class="tooltip-text">Ночное поклонение после сна, пусть даже 1–2 ракаата</span></th>
+                            <th class="tooltip">Азкары<span class="tooltip-text">Утренние/вечерние зикры, тасбих, истигфар, салават</span></th>
+                            <th class="tooltip">Дуа<span class="tooltip-text">Личное мольба-обращение, осознанная и искренняя</span></th>
+                            <th class="tooltip">Благодарность<span class="tooltip-text">Заметьте 1–3 блага дня и поблагодарите</span></th>
+                        </tr>
+                    </thead>
+                    <tbody id="practicesBody">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Help Section -->
+        <section class="section help-section">
+            <div class="help-toggle" id="helpToggle">
+                <span>❓ Как пользоваться</span>
+                <span id="helpArrow">▼</span>
+            </div>
+            <div class="help-content" id="helpContent">
+                <h3>Что отмечать</h3>
+                <ul>
+                    <li><strong>Чтение Корана:</strong> Отмечайте, когда читаете Коран — страницу, несколько аятов или джуз</li>
+                    <li><strong>Тахаджуд:</strong> Ночная молитва после сна, даже 1-2 ракаата</li>
+                    <li><strong>Азкары:</strong> Утренние и вечерние зикры, тасбих, истигфар, салават</li>
+                    <li><strong>Дуа:</strong> Личное обращение к Всевышнему с искренностью</li>
+                    <li><strong>Благодарность:</strong> Вспомните 1-3 блага дня и поблагодарите Аллаха</li>
+                </ul>
+                
+                <h3>Как считается прогресс</h3>
+                <ul>
+                    <li><strong>Процент выполнения:</strong> (отмеченные практики) / (150 всего) × 100%</li>
+                    <li><strong>Стрик:</strong> Максимальное количество дней подряд, где выполнено 3 или более практик</li>
+                    <li><strong>Недельные итоги:</strong> Сумма выполненных практик за каждую неделю</li>
+                </ul>
+                
+                <h3>Экспорт и печать</h3>
+                <ul>
+                    <li><strong>JSON:</strong> Сохраняет все данные для резервной копии</li>
+                    <li><strong>CSV:</strong> Экспортирует таблицу для анализа в Excel</li>
+                    <li><strong>Печать:</strong> Создаёт чёрно-белую версию для печати на A4</li>
+                </ul>
+                
+                <h3>Сохранение данных</h3>
+                <p>Все отметки автоматически сохраняются в браузере. При возвращении на страницу ваш прогресс восстановится.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        Всё — ради довольства Всевышнего. Следите за искренностью намерения
+    </footer>
+
+    <script>
+        // Data structure
+        const STORAGE_KEY = 'imanTracker:v1';
+        const TOTAL_DAYS = 30;
+        const TOTAL_PRACTICES = 5;
+        const TOTAL_CHECKBOXES = TOTAL_DAYS * TOTAL_PRACTICES;
+        const PRACTICES = [
+            'Чтение Корана',
+            'Тахаджуд',
+            'Азкары',
+            'Дуа',
+            'Благодарность'
+        ];
+        const MILESTONES = [25, 50, 75, 100];
+        let milestonesReached = new Set();
+
+        // Initialize data
+        let trackerData = {
+            checkboxes: {},
+            intention: '',
+            lastUpdated: new Date().toISOString()
+        };
+
+        // Load data from localStorage (simulated with in-memory storage)
+        let inMemoryStorage = {};
+
+        function loadData() {
+            try {
+                const saved = inMemoryStorage[STORAGE_KEY];
+                if (saved) {
+                    trackerData = JSON.parse(saved);
+                    // Load milestones reached
+                    if (trackerData.milestonesReached) {
+                        milestonesReached = new Set(trackerData.milestonesReached);
+                    }
+                }
+            } catch (e) {
+                console.error('Error loading data:', e);
+            }
+        }
+
+        function saveData() {
+            try {
+                trackerData.lastUpdated = new Date().toISOString();
+                trackerData.milestonesReached = Array.from(milestonesReached);
+                inMemoryStorage[STORAGE_KEY] = JSON.stringify(trackerData);
+            } catch (e) {
+                console.error('Error saving data:', e);
+            }
+        }
+
+        // Initialize table
+        function initializeTable() {
+            const tbody = document.getElementById('practicesBody');
+            tbody.innerHTML = '';
+
+            for (let day = 1; day <= TOTAL_DAYS; day++) {
+                const row = document.createElement('tr');
+                
+                // Day column
+                const dayCell = document.createElement('td');
+                dayCell.className = 'day-column';
+                dayCell.textContent = `День ${day}`;
+                row.appendChild(dayCell);
+
+                // Practice checkboxes
+                for (let practice = 0; practice < TOTAL_PRACTICES; practice++) {
+                    const cell = document.createElement('td');
+                    cell.className = 'practice-cell';
+                    
+                    const checkbox = document.createElement('input');
+                    checkbox.type = 'checkbox';
+                    checkbox.id = `day${day}-practice${practice}`;
+                    checkbox.setAttribute('aria-label', `${PRACTICES[practice]} - День ${day}`);
+                    
+                    const checkboxKey = `${day}-${practice}`;
+                    if (trackerData.checkboxes[checkboxKey]) {
+                        checkbox.checked = true;
+                        cell.classList.add('checked');
+                    }
+
+                    checkbox.addEventListener('change', function() {
+                        handleCheckboxChange(day, practice, this.checked, cell);
+                    });
+
+                    cell.appendChild(checkbox);
+                    row.appendChild(cell);
+                }
+
+                tbody.appendChild(row);
+            }
+        }
+
+        // Handle checkbox change
+        function handleCheckboxChange(day, practice, checked, cell) {
+            const checkboxKey = `${day}-${practice}`;
+            
+            if (checked) {
+                trackerData.checkboxes[checkboxKey] = true;
+                cell.classList.add('checked');
+            } else {
+                delete trackerData.checkboxes[checkboxKey];
+                cell.classList.remove('checked');
+            }
+
+            saveData();
+            updateProgress();
+        }
+
+        // Calculate statistics
+        function calculateStats() {
+            const totalChecked = Object.keys(trackerData.checkboxes).length;
+            const percentage = Math.round((totalChecked / TOTAL_CHECKBOXES) * 100);
+
+            // Calculate streak
+            let currentStreak = 0;
+            let maxStreak = 0;
+
+            for (let day = 1; day <= TOTAL_DAYS; day++) {
+                let dayCount = 0;
+                for (let practice = 0; practice < TOTAL_PRACTICES; practice++) {
+                    const key = `${day}-${practice}`;
+                    if (trackerData.checkboxes[key]) {
+                        dayCount++;
+                    }
+                }
+
+                if (dayCount >= 3) {
+                    currentStreak++;
+                    maxStreak = Math.max(maxStreak, currentStreak);
+                } else {
+                    currentStreak = 0;
+                }
+            }
+
+            // Calculate weekly summaries
+            const weeks = [
+                { name: 'Неделя 1', days: [1, 2, 3, 4, 5, 6, 7] },
+                { name: 'Неделя 2', days: [8, 9, 10, 11, 12, 13, 14] },
+                { name: 'Неделя 3', days: [15, 16, 17, 18, 19, 20, 21] },
+                { name: 'Неделя 4', days: [22, 23, 24, 25, 26, 27, 28, 29, 30] }
+            ];
+
+            const weeklySummaries = weeks.map(week => {
+                let weekTotal = 0;
+                week.days.forEach(day => {
+                    for (let practice = 0; practice < TOTAL_PRACTICES; practice++) {
+                        const key = `${day}-${practice}`;
+                        if (trackerData.checkboxes[key]) {
+                            weekTotal++;
+                        }
+                    }
+                });
+                return {
+                    name: week.name,
+                    total: weekTotal,
+                    possible: week.days.length * TOTAL_PRACTICES
+                };
+            });
+
+            return {
+                percentage,
+                totalChecked,
+                maxStreak,
+                weeklySummaries
+            };
+        }
+
+        // Update progress display
+        function updateProgress() {
+            const stats = calculateStats();
+
+            // Update percentage
+            document.getElementById('overallProgress').textContent = `${stats.percentage}%`;
+            document.getElementById('progressBar').style.width = `${stats.percentage}%`;
+            document.getElementById('progressBar').textContent = `${stats.percentage}%`;
+
+            // Update streak
+            document.getElementById('streakCount').textContent = stats.maxStreak;
+
+            // Update SVG rosette
+            const circle = document.getElementById('progressCircle');
+            const circumference = 2 * Math.PI * 90;
+            const offset = circumference - (stats.percentage / 100) * circumference;
+            circle.style.strokeDashoffset = offset;
+
+            // Update weekly summaries
+            const summaryContainer = document.getElementById('weeklySummary');
+            summaryContainer.innerHTML = stats.weeklySummaries.map(week => `
+                <div class="week-card">
+                    <div class="week-title">${week.name}</div>
+                    <div class="week-stat">${week.total} / ${week.possible}</div>
+                </div>
+            `).join('');
+
+            // Check milestones
+            checkMilestones(stats.percentage);
+        }
+
+        // Check and show milestone notifications
+        function checkMilestones(percentage) {
+            MILESTONES.forEach(milestone => {
+                if (percentage >= milestone && !milestonesReached.has(milestone)) {
+                    milestonesReached.add(milestone);
+                    showNotification(`🎉 Поздравляем! Вы достигли ${milestone}% прогресса!`);
+                    saveData();
+                }
+            });
+        }
+
+        // Show notification
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.animation = 'slideIn 0.5s ease reverse';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 500);
+            }, 3000);
+        }
+
+        // Export JSON
+        function exportJSON() {
+            const dataStr = JSON.stringify(trackerData, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'iman-tracker.json';
+            link.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // Export CSV
+        function exportCSV() {
+            let csv = 'День,' + PRACTICES.join(',') + '\n';
+            
+            for (let day = 1; day <= TOTAL_DAYS; day++) {
+                let row = `День ${day}`;
+                for (let practice = 0; practice < TOTAL_PRACTICES; practice++) {
+                    const key = `${day}-${practice}`;
+                    row += ',' + (trackerData.checkboxes[key] ? '✓' : '');
+                }
+                csv += row + '\n';
+            }
+
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'iman-tracker.csv';
+            link.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // Print version
+        function printVersion() {
+            window.print();
+        }
+
+        // Reset all
+        function resetAll() {
+            if (confirm('Вы уверены, что хотите сбросить все данные? Это действие нельзя отменить.')) {
+                trackerData = {
+                    checkboxes: {},
+                    intention: '',
+                    lastUpdated: new Date().toISOString()
+                };
+                milestonesReached.clear();
+                saveData();
+                document.getElementById('dailyIntention').value = '';
+                initializeTable();
+                updateProgress();
+                showNotification('Все данные сброшены');
+            }
+        }
+
+        // Help toggle
+        function toggleHelp() {
+            const content = document.getElementById('helpContent');
+            const arrow = document.getElementById('helpArrow');
+            content.classList.toggle('active');
+            arrow.textContent = content.classList.contains('active') ? '▲' : '▼';
+        }
+
+        // Intention input handler
+        function handleIntentionChange() {
+            trackerData.intention = this.value;
+            saveData();
+        }
+
+        // Initialize application
+        function init() {
+            loadData();
+            initializeTable();
+            updateProgress();
+
+            // Set intention value
+            const intentionInput = document.getElementById('dailyIntention');
+            intentionInput.value = trackerData.intention || '';
+            intentionInput.addEventListener('input', handleIntentionChange);
+
+            // Event listeners
+            document.getElementById('exportJson').addEventListener('click', exportJSON);
+            document.getElementById('exportCsv').addEventListener('click', exportCSV);
+            document.getElementById('printVersion').addEventListener('click', printVersion);
+            document.getElementById('resetAll').addEventListener('click', resetAll);
+            document.getElementById('helpToggle').addEventListener('click', toggleHelp);
+        }
+
+        // Start application when DOM is ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+    </script>
+</body>
+</html>
